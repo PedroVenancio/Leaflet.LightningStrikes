@@ -199,6 +199,16 @@ L.Control.LightningStrikes = L.Control.extend({
         return this.allFeatures.filter(f => f.time >= slot.start && f.time < slot.end);
     },
 
+    _formatUTCDateTime: function (date) {
+        const year = date.getUTCFullYear();
+        const month = (date.getUTCMonth() + 1).toString().padStart(2, '0');
+        const day = date.getUTCDate().toString().padStart(2, '0');
+        const hours = date.getUTCHours().toString().padStart(2, '0');
+        const minutes = date.getUTCMinutes().toString().padStart(2, '0');
+        const seconds = date.getUTCSeconds().toString().padStart(2, '0');
+        return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+    },
+
     _displaySlot: function (slotIndex) {
         if (slotIndex === undefined || slotIndex < 0 || slotIndex >= this.timeSlots.length) {
             console.error('Invalid slotIndex:', slotIndex);
@@ -224,9 +234,12 @@ L.Control.LightningStrikes = L.Control.extend({
                 opacity: this.options.markerOpacity
             });
 
+            const formattedTime = this._formatUTCDateTime(f.time);
             const typeDesc = f.icloud ? "Cloud-to-cloud" : "Cloud-to-ground";
-            const popupContent = `<b>UTC Time:</b> ${f.time.toISOString()}<br><b>Amplitude (kA):</b> ${f.amplitude}<br><b>Type:</b> ${typeDesc}`;
-            const tooltipContent = `<div style='background:white; padding:1px 3px 1px 3px; border:#111; border-style:solid; border-width:1px; border-radius:inherit;'><b>Time:</b> ${f.time.toISOString()}<br><b>Type:</b> ${typeDesc}</div>`;
+
+            const popupContent = `<b>UTC Time:</b> ${formattedTime}<br><b>Amplitude (kA):</b> ${f.amplitude}<br><b>Type:</b> ${typeDesc}`;
+
+            const tooltipContent = `<div style='background:white; padding:1px 3px; border-radius:inherit;'><b>UTC Time:</b> ${formattedTime}<br><b>Type:</b> ${typeDesc}</div>`;
 
             marker.bindPopup(popupContent);
             marker.bindTooltip(tooltipContent);
