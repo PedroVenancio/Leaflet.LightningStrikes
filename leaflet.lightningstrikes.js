@@ -84,6 +84,9 @@ L.Control.LightningStrikes = L.Control.extend({
         L.DomUtil.addClass(this.container, 'leaflet-control-lightningstrikes-active');
         this.active = true;
 
+        // Add attribution to map
+        this._map.attributionControl.addAttribution(this.options.attribution);
+
         this._buildUI();
         this._generateTimeSlots();
         this._fetchData()
@@ -329,6 +332,8 @@ L.Control.LightningStrikes = L.Control.extend({
 
     unload: function () {
         this._stop();
+        // Remove attribution from map
+        this._map.attributionControl.removeAttribution(this.options.attribution);
         L.DomUtil.remove(this.controlContainer);
         L.DomUtil.remove(this.closeButton);
         L.DomUtil.removeClass(this.container, 'leaflet-control-lightningstrikes-active');
